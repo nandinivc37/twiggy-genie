@@ -39,6 +39,14 @@ flowchart TB
     API --> DB
 ```
 
+### Component-level architecture diagram
+
+The component-level diagram supplied for the project is intended to be stored at `docs/architecture-overview.webp` and displayed here:
+
+![Twiggy Genie component architecture](docs/architecture-overview.webp)
+
+It complements the Mermaid system-context diagram above: the visual groups the entry points, API routers, security/MCP layer, domain services, and persistence layer. The Mermaid diagrams below remain the editable source for the system context, data model, and checkout sequence.
+
 ## 2. Components and responsibilities
 
 ### 2.1 Web application
