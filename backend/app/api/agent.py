@@ -22,7 +22,7 @@ router = APIRouter(prefix="/api/agent", tags=["Genie Agent"])
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 MCP_SERVER_URL = os.getenv(
-    "MCP_SERVER_URL", "http://127.0.0.1:8000/mcp"
+    "MCP_SERVER_URL", "http://127.0.0.1:10000/mcp"
 )
 
 SYSTEM_INSTRUCTION = """
