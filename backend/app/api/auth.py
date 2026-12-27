@@ -13,6 +13,7 @@ from backend.app.schemas.auth import (
     UserLogin,
     UserRegister,
     UserResponse,
+    UserAddressUpdate,
 )
 from backend.app.core.security import (
     create_access_token,
@@ -110,6 +111,18 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
 def get_me(current_user: User = Depends(get_current_user)):
     return current_user
 
+@router.patch("/api/auth/me/address", response_model=UserResponse)
+def update_delivery_address(
+    payload: UserAddressUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    current_user.address = payload.address.strip()
+
+    db.commit()
+    db.refresh(current_user)
+
+    return current_user
 
 @router.post("/api/eval/token")
 def create_eval_token(

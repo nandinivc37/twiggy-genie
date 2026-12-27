@@ -45,3 +45,6 @@ class EvalTokenRequest(BaseModel):
     allergens: list[str] = Field(default_factory=list)
     city: str = Field(min_length=2, max_length=100)
     budget: float = Field(default=500, gt=0)
+
+class UserAddressUpdate(BaseModel):
+    address: str = Field(min_length=5, max_length=500)
